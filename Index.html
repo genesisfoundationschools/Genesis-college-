@@ -1,1 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Genesis Foundation School Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
 
+  <header>
+    <h1>Genesis Foundation School</h1>
+    <p>Empowering Minds, Building Futures – Nursery | Primary | Secondary</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('timetable')">Timetable</button>
+    <button onclick="showSection('news')">News & Announcements</button>
+    <button onclick="showSection('fees')">Fees Tracker</button>
+    <button onclick="showSection('attendance')">Attendance</button>
+    <button onclick="showSection('messages')">Parent-Teacher Messages</button>
+  </nav>
+
+  <main>
+
+    <!-- Home -->
+    <section id="home" class="active">
+      <h2>Welcome to Genesis Foundation School</h2>
+      <p>A simple portal for students, parents, teachers, and staff to access key school information.</p>
+      <ul>
+        <li>📚 View class timetable</li>
+        <li>📰 Read latest school news and announcements</li>
+        <li>💰 Track tuition and fee payments</li>
+        <li>✅ View or mark daily attendance</li>
+        <li>💬 Communicate between parents and teachers</li>
+      </ul>
+      <p><strong>School Info:</strong> Located in Ajah, Lagos | Committed to excellence in education | Motto: Knowledge, Discipline & Innovation</p>
+      <!-- Add your school logo here later: <img src="logo.png" alt="Genesis Foundation School Logo" style="max-width:220px; margin:1rem auto; display:block;"> -->
+    </section>
+
+    <!-- Timetable -->
+    <section id="timetable">
+      <h2>Class Timetable</h2>
+      <table id="timetableTable">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows added by JS -->
+        </tbody>
+      </table>
+      <button onclick="addTimetableRow()">Add New Period</button>
+    </section>
+
+    <!-- News -->
+    <section id="news">
+      <h2>School News & Announcements</h2>
+      <div id="newsList"></div>
+      <textarea id="newNews" placeholder="Type new announcement here..."></textarea>
+      <button onclick="addNews()">Post Announcement</button>
+    </section>
+
+    <!-- Fees -->
+    <section id="fees">
+      <h2>Fee Payment Tracker</h2>
+      <table id="feesTable">
+        <thead><tr><th>Term/Session</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody><!-- Filled by JS --></tbody>
+      </table>
+      <button onclick="addFeeEntry()">Add New Fee Record</button>
+    </section>
+
+    <!-- Attendance (simple example for one class) -->
+    <section id="attendance">
+      <h2>Attendance</h2>
+      <select id="attDate"><option>Today</option></select> <!-- Expand later for dates -->
+      <ul id="attList">
+        <!-- Students added here -->
+      </ul>
+      <button onclick="saveAttendance()">Save Today's Attendance</button>
+    </section>
+
+    <!-- Messages -->
+    <section id="messages">
+      <h2>Parent-Teacher Communication</h2>
+      <div id="msgList"></div>
+      <textarea id="newMsg" placeholder="Type your message here..."></textarea>
+      <input type="text" id="msgFrom" placeholder="Your Name / Role (e.g. Parent - Adebayo)" />
+      <button onclick="sendMessage()">Send Message</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© Genesis Foundation School 2026 | Simple Portal – Data saved locally in your browser</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
